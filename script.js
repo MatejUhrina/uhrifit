@@ -103,6 +103,10 @@ function addItemToCart(product, quantity = 1, options = {}) {
 
 updateCartBadge();
 
+window.addEventListener('storage', (event) => {
+  if (event.key === CART_STORAGE_KEY) updateCartBadge();
+});
+
 const productTabs = document.querySelectorAll('.tab');
 productTabs.forEach((tab) => {
   tab.addEventListener('click', () => {
@@ -474,4 +478,177 @@ if (productDetail) {
       document.getElementById('product-reviews').append(article);
     });
   }
+}
+
+const cartPage = document.querySelector('[data-cart-page]');
+
+if (cartPage) {
+  const cartLines = document.getElementById('cart-lines');
+  const emptyState = document.getElementById('cart-empty');
+  const summary = document.getElementById('cart-summary');
+  const itemCountLabel = document.getElementById('cart-item-count');
+  const subtotalLabel = document.getElementById('cart-subtotal');
+  const shippingLabel = document.getElementById('cart-shipping');
+  const shippingNote = document.getElementById('cart-shipping-note');
+  const totalLabel = document.getElementById('cart-total');
+  const checkoutButton = document.getElementById('continue-to-order');
+  const checkoutNotice = document.getElementById('checkout-notice');
+  const toast = document.getElementById('cart-toast');
+  let toastTimer;
+
+  function formatCartPrice(value) {
+    return new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' }).format(value);
+  }
+
+  function formatItemCount(count) {
+    if (count === 1) return '1 položka';
+    if (count > 1 && count < 5) return `${count} položky`;
+    return `${count} položiek`;
+  }
+
+  function createCartArt(item, product) {
+    const art = document.createElement('div');
+    const pack = document.createElement('div');
+    const cap = document.createElement('span');
+    const brand = document.createElement('span');
+    const title = document.createElement('strong');
+    const description = document.createElement('small');
+
+    art.className = `product-art cart-line__art ${product ? product.imageClass : item.imageClass || 'product-art--whey'}`;
+    art.setAttribute('aria-hidden', 'true');
+    pack.className = `product-pack ${product ? product.packClass : ''}`.trim();
+    cap.className = 'product-pack__cap';
+    brand.className = 'product-pack__brand';
+    brand.textContent = 'UHRIFIT';
+    title.textContent = product ? product.packTitle : item.name;
+    description.textContent = product ? product.packDescription : '';
+    pack.append(cap, brand, title, description);
+    art.append(pack);
+    return art;
+  }
+
+  function renderCartLine(item, index) {
+    const product = DEMO_PRODUCTS.find((entry) => entry.id === item.id);
+    const row = document.createElement('article');
+    const description = document.createElement('div');
+    const heading = document.createElement('h3');
+    const variantLabel = document.createElement('p');
+    const unitPrice = document.createElement('span');
+    const controls = document.createElement('div');
+    const total = document.createElement('strong');
+    const quantity = document.createElement('div');
+    const decrease = document.createElement('button');
+    const quantityValue = document.createElement('output');
+    const increase = document.createElement('button');
+    const remove = document.createElement('button');
+    const selectedVariant = product && product.variants.find((variant) => variant.id === item.variant);
+    const variantDetails = [];
+
+    if (item.flavor) variantDetails.push(`Príchuť: ${item.flavor}`);
+    if (selectedVariant) variantDetails.push(`Balenie: ${selectedVariant.label}`);
+    else if (item.variant) variantDetails.push(`Balenie: ${item.variant}`);
+    if (!variantDetails.length) variantDetails.push('Základný variant');
+
+    row.className = 'cart-line';
+    row.dataset.cartIndex = String(index);
+    description.className = 'cart-line__description';
+    heading.textContent = item.name || (product && product.name) || 'Produkt';
+    variantLabel.className = 'cart-line__variant';
+    variantLabel.textContent = variantDetails.join(' · ');
+    unitPrice.className = 'cart-line__unit-price';
+    unitPrice.textContent = `Cena za kus: ${formatCartPrice(Number(item.price) || 0)}`;
+    description.append(heading, variantLabel, unitPrice);
+
+    controls.className = 'cart-line__controls';
+    total.className = 'cart-line__total';
+    total.textContent = formatCartPrice((Number(item.price) || 0) * (Number(item.quantity) || 0));
+    quantity.className = 'cart-quantity';
+    quantity.setAttribute('aria-label', `Množstvo produktu ${heading.textContent}`);
+    decrease.type = 'button';
+    decrease.dataset.cartAction = 'decrease';
+    decrease.dataset.cartIndex = String(index);
+    decrease.setAttribute('aria-label', `Znížiť množstvo produktu ${heading.textContent}`);
+    decrease.textContent = '−';
+    quantityValue.textContent = String(item.quantity);
+    quantityValue.setAttribute('aria-label', 'Počet kusov');
+    increase.type = 'button';
+    increase.dataset.cartAction = 'increase';
+    increase.dataset.cartIndex = String(index);
+    increase.setAttribute('aria-label', `Zvýšiť množstvo produktu ${heading.textContent}`);
+    increase.textContent = '+';
+    quantity.append(decrease, quantityValue, increase);
+
+    remove.type = 'button';
+    remove.className = 'cart-remove';
+    remove.dataset.cartAction = 'remove';
+    remove.dataset.cartIndex = String(index);
+    remove.textContent = 'Odstrániť';
+    controls.append(total, quantity, remove);
+    row.append(createCartArt(item, product), description, controls);
+    return row;
+  }
+
+  function renderCart() {
+    const items = readCart().filter((item) => item && typeof item === 'object' && item.id && Number(item.quantity) > 0);
+    const totalQuantity = items.reduce((total, item) => total + Number(item.quantity), 0);
+    const subtotal = items.reduce((total, item) => total + (Number(item.price) || 0) * Number(item.quantity), 0);
+    const shipping = subtotal === 0 || subtotal >= 50 ? 0 : 4.9;
+
+    cartLines.replaceChildren(...items.map(renderCartLine));
+    itemCountLabel.textContent = formatItemCount(totalQuantity);
+    subtotalLabel.textContent = formatCartPrice(subtotal);
+    shippingLabel.textContent = formatCartPrice(shipping);
+    totalLabel.textContent = formatCartPrice(subtotal + shipping);
+    shippingNote.textContent = subtotal >= 50
+      ? 'Doprava zadarmo od 50 € (ukážková hranica).'
+      : 'Ukážková doprava 4,90 €; pri nákupe od 50 € je zadarmo.';
+    emptyState.hidden = items.length > 0;
+    summary.hidden = items.length === 0;
+    updateCartBadge();
+  }
+
+  function saveCart(items) {
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+      renderCart();
+      return true;
+    } catch {
+      toast.textContent = 'Zmenu košíka sa nepodarilo uložiť v tomto prehliadači.';
+      toast.classList.add('is-visible');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2800);
+      return false;
+    }
+  }
+
+  cartLines.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-cart-action]');
+    if (!button) return;
+
+    const items = readCart();
+    const index = Number(button.dataset.cartIndex);
+    const item = items[index];
+    if (!item) return;
+
+    if (button.dataset.cartAction === 'remove') {
+      items.splice(index, 1);
+    } else if (button.dataset.cartAction === 'increase') {
+      item.quantity = Math.min(99, (Number(item.quantity) || 1) + 1);
+    } else if (button.dataset.cartAction === 'decrease') {
+      item.quantity = Math.max(1, (Number(item.quantity) || 1) - 1);
+    }
+
+    saveCart(items);
+  });
+
+  checkoutButton.addEventListener('click', () => {
+    checkoutNotice.hidden = false;
+    checkoutNotice.focus();
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === CART_STORAGE_KEY) renderCart();
+  });
+
+  renderCart();
 }

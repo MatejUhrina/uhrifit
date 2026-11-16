@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ukážkový nákupný košík UhriFit." />
+    <title>Nákupný košík | UhriFit</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container topbar__inner">
+        <span>Doprava zadarmo pri nákupe nad 50 €</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header__inner">
+        <a href="index.html" class="brand" aria-label="UhriFit domov">UhriFit</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Otvoriť navigáciu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="main-nav" id="main-nav" aria-label="Hlavná navigácia">
+          <ul>
+            <li><a href="produkty.html">Produkty</a></li>
+            <li><a href="index.html#recommendations">Odporúčania</a></li>
+            <li><a href="index.html#about">Informácie</a></li>
+            <li><a href="index.html#contact">Kontakt</a></li>
+          </ul>
+        </nav>
+        <div class="header-tools" aria-label="Vyhľadávanie a nákup">
+          <form class="search-form" action="produkty.html" method="get">
+            <label class="visually-hidden" for="header-search">Hľadať produkty</label>
+            <input id="header-search" name="q" type="search" placeholder="Hľadať produkty..." />
+            <button type="submit" aria-label="Hľadať produkty">⌕</button>
+          </form>
+          <div class="icon-group">
+            <a href="index.html#contact" class="icon-button" aria-label="Používateľ">👤</a>
+            <a href="kosik.html" class="icon-button cart-button" aria-label="Košík" aria-current="page">
+              🛒<span class="cart-count">0</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="cart-page container" data-cart-page>
+      <nav class="breadcrumbs" aria-label="Drobková navigácia">
+        <a href="index.html">Domov</a><span aria-hidden="true">›</span>
+        <span aria-current="page">Nákupný košík</span>
+      </nav>
+
+      <div class="cart-page__heading">
+        <div>
+          <p class="eyebrow">TVOJ VÝBER</p>
+          <h1>Nákupný košík</h1>
+        </div>
+        <a class="cart-back-link" href="produkty.html">← Späť na produkty</a>
+      </div>
+
+      <div class="cart-layout">
+        <section class="cart-items-panel" aria-labelledby="cart-items-title">
+          <div class="cart-section-heading">
+            <h2 id="cart-items-title">Vybrané produkty</h2>
+            <span id="cart-item-count" aria-live="polite">0 položiek</span>
+          </div>
+          <div class="cart-lines" id="cart-lines" aria-live="polite"></div>
+          <section class="cart-empty" id="cart-empty" hidden aria-labelledby="cart-empty-title">
+            <div class="cart-empty__mark" aria-hidden="true">🛒</div>
+            <h2 id="cart-empty-title">Tvoj košík je zatiaľ prázdny</h2>
+            <p>Prezri si ukážkovú ponuku a pridaj si produkty, ktoré ťa zaujali.</p>
+            <a class="btn btn-primary" href="produkty.html">Prejsť na produkty</a>
+          </section>
+        </section>
+
+        <aside class="cart-summary" id="cart-summary" aria-labelledby="cart-summary-title">
+          <h2 id="cart-summary-title">Súhrn objednávky</h2>
+          <div class="cart-summary__row"><span>Medzisúčet</span><strong id="cart-subtotal">0,00 €</strong></div>
+          <div class="cart-summary__row"><span>Doprava <small>(ukážková cena)</small></span><strong id="cart-shipping">0,00 €</strong></div>
+          <div class="cart-shipping-note" id="cart-shipping-note"></div>
+          <div class="cart-summary__total"><span>Celkom</span><strong id="cart-total">0,00 €</strong></div>
+          <button class="btn btn-primary cart-checkout-button" type="button" id="continue-to-order">Pokračovať k objednávke</button>
+          <p class="cart-demo-note">Ceny aj doprava sú ukážkové údaje školského projektu. Platba ani odoslanie objednávky nie sú dostupné.</p>
+          <p class="cart-checkout-notice" id="checkout-notice" role="status" tabindex="-1" hidden>
+            Skutočné objednávky ani platby nie sú implementované. Toto tlačidlo iba demonštruje návrh nákupného procesu.
+          </p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="container footer__grid">
+        <div>
+          <a href="index.html" class="brand brand--footer">UhriFit</a>
+          <p>Fitness výživa a príslušenstvo pre ľudí, ktorí chcú rásť, pracovať a zlepšovať svoj výkon.</p>
+        </div>
+        <div>
+          <h3>Rýchle odkazy</h3>
+          <ul><li><a href="produkty.html">Produkty</a></li><li><a href="index.html#about">O nás</a></li></ul>
+        </div>
+        <div>
+          <h3>Informácie</h3>
+          <ul><li><a href="index.html#recommendations">Doprava a platba</a></li><li><a href="index.html#contact">Reklamácie</a></li></ul>
+        </div>
+        <div>
+          <h3>Kontakt</h3>
+          <ul><li>Ukážkový kontakt pre školský projekt</li><li><a href="mailto:kontakt@uhrifit.example">kontakt@uhrifit.example</a></li></ul>
+        </div>
+      </div>
+      <div class="container footer__bottom"><p>© <span id="year"></span> UhriFit. Obsah košíka a ceny sú ukážkové dáta školského projektu.</p></div>
+    </footer>
+
+    <div class="toast" id="cart-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
