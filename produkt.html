@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ukážkový detail fitness produktu UhriFit." />
+    <title>Detail produktu | UhriFit</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container topbar__inner">
+        <span>Doprava zadarmo pri nákupe nad 50 €</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header__inner">
+        <a href="index.html" class="brand" aria-label="UhriFit domov">UhriFit</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Otvoriť navigáciu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="main-nav" id="main-nav" aria-label="Hlavná navigácia">
+          <ul>
+            <li><a href="produkty.html" aria-current="page">Produkty</a></li>
+            <li><a href="index.html#recommendations">Odporúčania</a></li>
+            <li><a href="index.html#about">Informácie</a></li>
+            <li><a href="index.html#contact">Kontakt</a></li>
+          </ul>
+        </nav>
+        <div class="header-tools" aria-label="Vyhľadávanie a nákup">
+          <form class="search-form" action="produkty.html" method="get">
+            <label class="visually-hidden" for="header-search">Hľadať produkty</label>
+            <input id="header-search" name="q" type="search" placeholder="Hľadať produkty..." />
+            <button type="submit" aria-label="Hľadať produkty">⌕</button>
+          </form>
+          <div class="icon-group">
+            <a href="index.html#contact" class="icon-button" aria-label="Používateľ">👤</a>
+            <a href="kosik.html" class="icon-button cart-button" aria-label="Košík">
+              🛒<span class="cart-count">0</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="detail-page" id="product-detail" data-product-detail>
+      <nav class="breadcrumbs container" aria-label="Drobková navigácia">
+        <a href="index.html">Domov</a><span aria-hidden="true">›</span>
+        <a href="produkty.html">Produkty</a><span aria-hidden="true">›</span>
+        <span aria-current="page" id="product-breadcrumb">Produkt</span>
+      </nav>
+
+      <p class="product-not-found container" id="product-not-found" role="alert" hidden>
+        Tento ukážkový produkt sa nenašiel. <a href="produkty.html">Späť na katalóg produktov</a>
+      </p>
+
+      <section class="product-overview container" aria-labelledby="product-title">
+        <div class="detail-gallery">
+          <div class="detail-visual product-art product-art--whey" id="detail-visual" role="img" aria-label="Ukážkový obal produktu">
+            <div class="product-pack">
+              <span class="product-pack__cap"></span>
+              <span class="product-pack__brand">UHRIFIT</span>
+              <strong>WHEY</strong>
+              <small>PROTEIN · 1 KG</small>
+            </div>
+            <span class="detail-visual__caption" id="gallery-caption">Predná strana</span>
+          </div>
+          <div class="detail-thumbnails" id="detail-thumbnails" aria-label="Náhľady produktu"></div>
+        </div>
+
+        <div class="product-summary">
+          <span class="detail-badge" id="product-badge">Ukážkový produkt</span>
+          <h1 id="product-title">Whey Protein</h1>
+          <div class="detail-rating">
+            <span class="rating-stars" aria-hidden="true">★★★★★</span>
+            <span id="product-rating">4,8</span>
+            <span class="detail-review-count" id="product-review-count">(128 ukážkových hodnotení)</span>
+          </div>
+          <p class="detail-short-description" id="product-short-description"></p>
+          <p class="detail-price" id="product-price">24,90 €</p>
+          <p class="demo-availability"><span aria-hidden="true"></span><strong id="availability-label">Dostupnosť: ukážkový údaj</strong></p>
+
+          <fieldset class="detail-choice" id="flavor-options" hidden>
+            <legend>Príchuť</legend>
+            <div class="choice-list" id="flavor-list"></div>
+          </fieldset>
+
+          <fieldset class="detail-choice" id="variant-options" hidden>
+            <legend>Veľkosť balenia</legend>
+            <div class="variant-list" id="variant-list"></div>
+          </fieldset>
+
+          <div class="purchase-row">
+            <div class="quantity-control" aria-label="Množstvo produktu">
+              <button type="button" id="quantity-decrease" aria-label="Znížiť množstvo">−</button>
+              <input type="number" id="product-quantity" min="1" max="99" value="1" inputmode="numeric" aria-label="Počet kusov" />
+              <button type="button" id="quantity-increase" aria-label="Zvýšiť množstvo">+</button>
+            </div>
+            <button class="btn btn-primary detail-add-button" type="button" id="detail-add-to-cart">Pridať do košíka</button>
+          </div>
+          <p class="detail-delivery">Doprava a dostupnosť sú ukážkové údaje školského projektu.</p>
+        </div>
+      </section>
+
+      <section class="detail-information container" aria-label="Informácie o produkte">
+        <div class="detail-tabs" role="tablist" aria-label="Podrobnosti produktu">
+          <button type="button" class="detail-tab is-active" id="tab-description" role="tab" aria-selected="true" aria-controls="panel-description">Popis produktu</button>
+          <button type="button" class="detail-tab" id="tab-composition" role="tab" aria-selected="false" aria-controls="panel-composition" tabindex="-1">Zloženie</button>
+          <button type="button" class="detail-tab" id="tab-dosage" role="tab" aria-selected="false" aria-controls="panel-dosage" tabindex="-1">Dávkovanie</button>
+          <button type="button" class="detail-tab" id="tab-benefits" role="tab" aria-selected="false" aria-controls="panel-benefits" tabindex="-1">Hlavné výhody</button>
+          <button type="button" class="detail-tab" id="tab-reviews" role="tab" aria-selected="false" aria-controls="panel-reviews" tabindex="-1">Recenzie</button>
+        </div>
+
+        <div class="detail-panel is-active" id="panel-description" role="tabpanel" aria-labelledby="tab-description">
+          <div class="detail-panel__copy">
+            <h2>Popis produktu</h2>
+            <p id="product-description"></p>
+            <ul class="detail-benefits-list" id="product-benefits"></ul>
+          </div>
+          <div class="detail-facts">
+            <div><span>Typ produktu</span><strong id="product-type">Ukážkové údaje</strong></div>
+            <div><span>Hodnotenie</span><strong>Ukážkové hodnotenie</strong></div>
+            <div><span>Dostupnosť</span><strong>Ukážkový údaj</strong></div>
+          </div>
+        </div>
+
+        <div class="detail-panel" id="panel-composition" role="tabpanel" aria-labelledby="tab-composition" hidden>
+          <div class="detail-panel__copy"><h2>Zloženie</h2><p id="product-composition"></p></div>
+          <p class="demo-note">Zloženie je ilustračný údaj vytvorený pre školský projekt.</p>
+        </div>
+
+        <div class="detail-panel" id="panel-dosage" role="tabpanel" aria-labelledby="tab-dosage" hidden>
+          <div class="detail-panel__copy"><h2>Dávkovanie</h2><p id="product-dosage"></p></div>
+          <p class="demo-note">Odporúčanie je ukážkové. Nejde o skutočné zdravotné ani výživové odporúčanie.</p>
+        </div>
+
+        <div class="detail-panel" id="panel-benefits" role="tabpanel" aria-labelledby="tab-benefits" hidden>
+          <div class="detail-panel__copy"><h2>Hlavné výhody</h2><ul class="detail-benefits-list" id="product-benefits-expanded"></ul></div>
+        </div>
+
+        <div class="detail-panel" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" hidden>
+          <div class="detail-panel__copy"><h2>Ukážkové recenzie</h2><div class="review-list" id="product-reviews"></div></div>
+          <p class="demo-note">Hodnotenia a recenzie sú ukážkové dáta školského projektu.</p>
+        </div>
+      </section>
+
+      <section class="related-products container" aria-labelledby="related-title">
+        <div class="section-heading"><h2 id="related-title">Mohlo by sa ti hodiť</h2><a href="produkty.html">Späť na všetky produkty</a></div>
+        <div class="related-product-grid" id="related-product-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="container footer__grid">
+        <div>
+          <a href="index.html" class="brand brand--footer">UhriFit</a>
+          <p>Fitness výživa a príslušenstvo pre ľudí, ktorí chcú rásť, pracovať a zlepšovať svoj výkon.</p>
+        </div>
+        <div>
+          <h3>Rýchle odkazy</h3>
+          <ul><li><a href="produkty.html">Produkty</a></li><li><a href="index.html#about">O nás</a></li></ul>
+        </div>
+        <div>
+          <h3>Informácie</h3>
+          <ul><li><a href="index.html#recommendations">Doprava a platba</a></li><li><a href="index.html#contact">Reklamácie</a></li></ul>
+        </div>
+        <div>
+          <h3>Kontakt</h3>
+          <ul><li>Ukážkový kontakt pre školský projekt</li><li><a href="mailto:kontakt@uhrifit.example">kontakt@uhrifit.example</a></li></ul>
+        </div>
+      </div>
+      <div class="container footer__bottom"><p>© <span id="year"></span> UhriFit. Ceny, hodnotenia a dostupnosť sú ukážkové údaje školského projektu.</p></div>
+    </footer>
+
+    <div class="toast" id="cart-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
