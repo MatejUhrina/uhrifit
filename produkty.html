@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Prehliadajte ukážkový katalóg fitness výživy a príslušenstva UhriFit."
+    />
+    <title>Produkty | UhriFit</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container topbar__inner">
+        <span>Doprava zadarmo pri nákupe nad 50 €</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header__inner">
+        <a href="index.html" class="brand" aria-label="UhriFit domov">UhriFit</a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="Otvoriť navigáciu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="main-nav" id="main-nav" aria-label="Hlavná navigácia">
+          <ul>
+            <li><a href="produkty.html" aria-current="page">Produkty</a></li>
+            <li><a href="index.html#recommendations">Odporúčania</a></li>
+            <li><a href="index.html#about">Informácie</a></li>
+            <li><a href="index.html#contact">Kontakt</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-tools" aria-label="Vyhľadávanie a nákup">
+          <form class="search-form" id="catalog-search" role="search">
+            <label class="visually-hidden" for="header-search">Hľadať produkty</label>
+            <input id="header-search" name="q" type="search" placeholder="Hľadať produkty..." />
+            <button type="submit" aria-label="Hľadať produkty">⌕</button>
+          </form>
+
+          <div class="icon-group">
+            <a href="#contact" class="icon-button" aria-label="Používateľ">👤</a>
+            <a href="kosik.html" class="icon-button cart-button" aria-label="Košík">
+              🛒
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="catalog-page">
+      <section class="catalog-hero container" aria-labelledby="catalog-title">
+        <div>
+          <p class="eyebrow">VYBER SI PODĽA SVOJHO CIEĽA</p>
+          <h1 id="catalog-title">Všetky <span>produkty</span></h1>
+          <p>Doplnky výživy a fitness príslušenstvo pre lepší výkon, regeneráciu a zdravý životný štýl.</p>
+        </div>
+      </section>
+
+      <nav class="breadcrumbs container" aria-label="Drobková navigácia">
+        <a href="index.html">Domov</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Produkty</span>
+      </nav>
+
+      <section class="catalog-layout container" aria-label="Katalóg produktov">
+        <aside class="filter-panel" aria-labelledby="filters-title">
+          <div class="filter-panel__heading">
+            <h2 id="filters-title">Filtrovať produkty</h2>
+            <button class="clear-filters" type="button" id="clear-filters">Vymazať filtre</button>
+          </div>
+
+          <fieldset class="filter-group">
+            <legend>Kategória</legend>
+            <label><input type="checkbox" name="category" value="supplements" /> Doplnky výživy</label>
+            <label><input type="checkbox" name="category" value="accessories" /> Fitness príslušenstvo</label>
+            <label><input type="checkbox" name="category" value="recovery" /> Regenerácia a zdravie</label>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Fitness cieľ</legend>
+            <label><input type="checkbox" name="goal" value="muscle" /> Naberanie svalov</label>
+            <label><input type="checkbox" name="goal" value="weight-loss" /> Chudnutie</label>
+            <label><input type="checkbox" name="goal" value="performance" /> Zlepšenie výkonu</label>
+            <label><input type="checkbox" name="goal" value="recovery" /> Regenerácia</label>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Značka</legend>
+            <label><input type="checkbox" name="brand" value="uhrifit" /> UhriFit</label>
+            <label><input type="checkbox" name="brand" value="other" /> Ostatné ukážkové značky</label>
+          </fieldset>
+
+          <fieldset class="filter-group price-filter">
+            <legend>Cena</legend>
+            <div class="price-inputs">
+              <label>
+                <span class="visually-hidden">Minimálna cena v eurách</span>
+                <input type="number" id="price-min" min="0" max="100" value="0" aria-label="Minimálna cena" />
+              </label>
+              <span aria-hidden="true">–</span>
+              <label>
+                <span class="visually-hidden">Maximálna cena v eurách</span>
+                <input type="number" id="price-max" min="0" max="100" value="100" aria-label="Maximálna cena" />
+              </label>
+              <span>€</span>
+            </div>
+          </fieldset>
+
+          <p class="demo-note">Ceny, hodnotenia a dostupnosť sú ukážkové údaje školského projektu.</p>
+        </aside>
+
+        <div class="catalog-results">
+          <div class="catalog-toolbar">
+            <p class="result-count" id="result-count" aria-live="polite">Zobrazených <strong>8</strong> produktov</p>
+            <label class="sort-control" for="sort-products">
+              Zoradiť podľa:
+              <select id="sort-products" name="sort">
+                <option value="popular">Najpredávanejšie</option>
+                <option value="price-asc">Najlacnejšie</option>
+                <option value="price-desc">Najdrahšie</option>
+                <option value="name">Podľa názvu</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="product-grid catalog-product-grid" id="product-grid">
+            <article class="product-card catalog-product-card" data-id="whey-protein" data-name="Whey Protein" data-price="24.90" data-rating="4.8" data-sales="98" data-category="supplements" data-goals="muscle performance" data-brand="uhrifit">
+              <a class="catalog-product-link" href="produkt.html?id=whey-protein" aria-label="Detail produktu Whey Protein">
+                <div class="product-art product-art--whey"><div class="product-pack"><span class="product-pack__cap"></span><span class="product-pack__brand">UHRIFIT</span><strong>WHEY</strong><small>PROTEIN · 1 KG</small></div></div>
+                <h3>Whey Protein</h3>
+              </a>
+              <div class="rating" aria-label="Hodnotenie 4,8 z 5">★★★★★ <span>(128)</span></div>
+              <div class="catalog-price-row"><strong>24,90 €</strong><span>Ukážková cena</span></div>
+              <div class="catalog-card-actions">
+                <a href="produkt.html?id=whey-protein" class="btn btn-secondary btn-card">Detail produktu</a>
+                <button class="btn btn-primary btn-card add-to-cart" type="button">Pridať do košíka</button>
+              </div>
+            </article>
+
+            <article class="product-card catalog-product-card" data-id="creatine" data-name="Kreatín Monohydrát" data-price="14.90" data-rating="4.7" data-sales="90" data-category="supplements" data-goals="muscle performance" data-brand="uhrifit">
+              <a class="catalog-product-link" href="produkt.html?id=creatine" aria-label="Detail produktu Kreatín Monohydrát">
+                <div class="product-art product-art--creatine"><div class="product-pack"><span class="product-pack__cap"></span><span class="product-pack__brand">UHRIFIT</span><strong>CREATINE</strong><small>MONOHYDRATE · 300 G</small></div></div>
+                <h3>Kreatín Monohydrát</h3>
+              </a>
+              <div class="rating" aria-label="Hodnotenie 4,7 z 5">★★★★★ <span>(96)</span></div>
+              <div class="catalog-price-row"><strong>14,90 €</strong><span>Ukážková cena</span></div>
+              <div class="catalog-card-actions">
+                <a href="produkt.html?id=creatine" class="btn btn-secondary btn-card">Detail produktu</a>
+                <button class="btn btn-primary btn-card add-to-cart" type="button">Pridať do košíka</button>
+              </div>
+            </article>
+
+            <article class="product-card catalog-product-card" data-id="bcaa" data-name="BCAA 2:1:1" data-price="16.90" data-rating="4.6" data-sales="76" data-category="supplements" data-goals="muscle performance recovery" data-brand="other">
+              <a class="catalog-product-link" href="produkt.html?id=bcaa" aria-label="Detail produktu BCAA 2:1:1">
+                <div class="product-art product-art--bcaa"><div class="product-pack"><span class="product-pack__cap"></span><span class="product-pack__brand">UHRIFIT</span><strong>BCAA</strong><small>2:1:1 · 300 G</small></div></div>
+                <h3>BCAA 2:1:1</h3>
+              </a>
+              <div class="rating" aria-label="Hodnotenie 4,6 z 5">★★★★★ <span>(29)</span></div>
+              <div class="catalog-price-row"><strong>16,90 €</strong><span>Ukážková cena</span></div>
+              <div class="catalog-card-actions">
+                <a href="produkt.html?id=bcaa" class="btn btn-secondary btn-card">Detail produktu</a>
+                <button class="btn btn-primary btn-card add-to-cart" type="button">Pridať do košíka</button>
+              </div>
+            </article>
+
+            <article class="product-card catalog-product-card" data-id="zma" data-name="ZMA" data-price="13.90" data-rating="4.6" data-sales="70" data-category="recovery" data-goals="recovery performance" data-brand="uhrifit">
+              <a class="catalog-product-link" href="produkt.html?id=zma" aria-label="Detail produktu ZMA">
+                <div class="product-art product-art--zma"><div class="product-pack"><span class="product-pack__cap"></span><span class="product-pack__brand">UHRIFIT</span><strong>ZMA</strong><small>MINERAL COMPLEX</small></div></div>
+                <h3>ZMA</h3>
+              </a>
+              <div class="rating" aria-label="Hodnotenie 4,6 z 5">★★★★★ <span>(27)</span></div>
+              <div class="catalog-price-row"><strong>13,90 €</strong><span>Ukážková cena</span></div>
+              <div class="catalog-card-actions">
+                <a href="produkt.html?id=zma" class="btn btn-secondary btn-card">Detail produktu</a>
+                <button class="btn btn-primary btn-card add-to-cart" type="button">Pridať do košíka</button>
+              </div>
+            </article>
+
+            <article class="product-card catalog-product-card" data-id="omega-3" data-name="Omega-3" data-price="12.90" data-rating="4.5" data-sales="62" data-category="recovery" data-goals="recovery" data-brand="other">
+              <a class="catalog-product-link" href="produkt.html?id=omega-3" aria-label="Detail produktu Omega-3">
+                <div class="product-art product-art--omega"><div class="product-pack product-pack--bottle"><span class="product-pack__cap"></span><span class="product-pack__brand">UHRIFIT</span><strong>OMEGA-3</strong><small>FISH OIL · 60 CAPS</small></div></div>
+                <h3>Omega-3</h3>
+              </a>
+              <div class="rating" aria-label="Hodnotenie 4,5 z 5">★★★★★ <span>(52)</span></div>
+              <div class="catalog-price-row"><strong>12,90 €</strong><span>Ukážková cena</span></div>
+              <div class="catalog-card-actions">
+                <a href="produkt.html?id=omega-3" class="btn btn-secondary btn-card">Detail produktu</a>
+                <button class="btn btn-primary btn-card add-to-cart" type="button">Pridať do košíka</button>
+              </div>
+            </article>
+
+            <article class="product-card catalog-product-card" data-id="collagen" data-name="Kolagén" data-price="15.90" data-rating="4.5" data-sales="54" data-category="recovery" data-goals="recovery" data-brand="uhrifit">
+              <a class="catalog-product-link" href="produkt.html?id=collagen" aria-label="Detail produktu Kolagén">
+                <div class="product-art product-art--collagen"><div class="product-pack"><span class="product-pack__cap"></span><span class="product-pack__brand">UHRIFIT</span><strong>COLLAGEN</strong><small>JOINT &amp; BEAUTY · 300 G</small></div></div>
+                <h3>Kolagén</h3>
+              </a>
+              <div class="rating" aria-label="Hodnotenie 4,5 z 5">★★★★★ <span>(33)</span></div>
+              <div class="catalog-price-row"><strong>15,90 €</strong><span>Ukážková cena</span></div>
+              <div class="catalog-card-actions">
+                <a href="produkt.html?id=collagen" class="btn btn-secondary btn-card">Detail produktu</a>
+                <button class="btn btn-primary btn-card add-to-cart" type="button">Pridať do košíka</button>
+              </div>
+            </article>
+
+            <article class="product-card catalog-product-card" data-id="preworkout" data-name="Predtréningovka" data-price="21.90" data-rating="4.7" data-sales="82" data-category="supplements" data-goals="muscle performance" data-brand="other">
+              <a class="catalog-product-link" href="produkt.html?id=preworkout" aria-label="Detail produktu Predtréningovka">
+                <div class="product-art product-art--preworkout"><div class="product-pack"><span class="product-pack__cap"></span><span class="product-pack__brand">UHRIFIT</span><strong>PREWORKOUT</strong><small>ENERGY &amp; FOCUS</small></div></div>
+                <h3>Predtréningovka</h3>
+              </a>
+              <div class="rating" aria-label="Hodnotenie 4,7 z 5">★★★★★ <span>(41)</span></div>
+              <div class="catalog-price-row"><strong>21,90 €</strong><span>Ukážková cena</span></div>
+              <div class="catalog-card-actions">
+                <a href="produkt.html?id=preworkout" class="btn btn-secondary btn-card">Detail produktu</a>
+                <button class="btn btn-primary btn-card add-to-cart" type="button">Pridať do košíka</button>
+              </div>
+            </article>
+
+            <article class="product-card catalog-product-card" data-id="shaker" data-name="Šejker UhriFit" data-price="9.90" data-rating="4.4" data-sales="48" data-category="accessories" data-goals="performance" data-brand="uhrifit">
+              <a class="catalog-product-link" href="produkt.html?id=shaker" aria-label="Detail produktu Šejker UhriFit">
+                <div class="product-art product-art--shaker"><div class="product-pack product-pack--shaker"><span class="product-pack__cap"></span><span class="product-pack__brand">UHRIFIT</span><strong>SHAKER</strong><small>700 ML</small></div></div>
+                <h3>Šejker UhriFit</h3>
+              </a>
+              <div class="rating" aria-label="Hodnotenie 4,4 z 5">★★★★★ <span>(18)</span></div>
+              <div class="catalog-price-row"><strong>9,90 €</strong><span>Ukážková cena</span></div>
+              <div class="catalog-card-actions">
+                <a href="produkt.html?id=shaker" class="btn btn-secondary btn-card">Detail produktu</a>
+                <button class="btn btn-primary btn-card add-to-cart" type="button">Pridať do košíka</button>
+              </div>
+            </article>
+          </div>
+
+          <p class="empty-results" id="empty-results" hidden>Nenašli sa produkty zodpovedajúce zadaným filtrom.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="container footer__grid">
+        <div>
+          <a href="index.html" class="brand brand--footer">UhriFit</a>
+          <p>Fitness výživa a príslušenstvo pre ľudí, ktorí chcú rásť, pracovať a zlepšovať svoj výkon.</p>
+        </div>
+        <div>
+          <h3>Rýchle odkazy</h3>
+          <ul>
+            <li><a href="produkty.html">Produkty</a></li>
+            <li><a href="#catalog-title">Kategórie</a></li>
+            <li><a href="index.html#about">O nás</a></li>
+          </ul>
+        </div>
+        <div id="information">
+          <h3>Informácie</h3>
+          <ul>
+            <li><a href="index.html#recommendations">Doprava a platba</a></li>
+            <li><a href="index.html#contact">Reklamácie</a></li>
+            <li><a href="#contact">Kontakt</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Kontakt</h3>
+          <ul>
+            <li>Ukážkový kontakt pre školský projekt</li>
+            <li><a href="mailto:kontakt@uhrifit.example">kontakt@uhrifit.example</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer__bottom">
+        <p>© <span id="year"></span> UhriFit. Ceny, hodnotenia a dostupnosť sú ukážkové údaje školského projektu.</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="cart-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
