@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="sk">
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Kontakt | UhriFit</title><link rel="icon" type="image/svg+xml" href="favicon.svg" /><link rel="stylesheet" href="styles.css" /></head>
+  <body>
+    <div class="topbar"><div class="container topbar__inner"><span>Doprava zadarmo pri nákupe nad 50 €</span></div></div>
+    <header class="site-header"><div class="container header__inner"><a href="index.html" class="brand">UhriFit</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Otvoriť navigáciu"><span></span><span></span><span></span></button><nav class="main-nav" id="main-nav"><ul><li><a href="produkty.html">Produkty</a></li><li><a href="informacie.html">Informácie</a></li><li><a href="kontakt.html" aria-current="page">Kontakt</a></li></ul></nav><div class="header-tools"><form class="search-form" action="produkty.html" method="get"><label class="visually-hidden" for="header-search">Hľadať produkty</label><input id="header-search" name="q" type="search" placeholder="Hľadať produkty..." /><button type="submit">⌕</button></form><div class="icon-group"><a href="ucet.html" class="icon-button" aria-label="Zákaznícky účet">👤</a><a href="kosik.html" class="icon-button cart-button" aria-label="Košík">🛒<span class="cart-count">0</span></a></div></div></div></header>
+    <main class="contact-page">
+      <nav class="breadcrumbs container"><a href="index.html">Domov</a><span aria-hidden="true">›</span><span aria-current="page">Kontakt</span></nav>
+
+      <section class="contact-hero container" aria-labelledby="contact-title">
+        <div class="contact-hero__content">
+          <p class="contact-kicker">DEMO ÚDAJE – ŠKOLSKÝ PROJEKT</p>
+          <h1 id="contact-title">Máš otázku? <span>Napíš nám.</span></h1>
+          <p>Radi by sme ti pomohli s ponukou UhriFit. Tento kontaktný formulár je iba vizuálnou ukážkou bez reálneho odoslania.</p>
+        </div>
+        <div class="contact-hero__mark" aria-hidden="true"><strong>UHRI</strong><span>FIT</span></div>
+      </section>
+
+      <section class="contact-details-grid container" aria-label="Demo kontaktné údaje">
+        <article class="contact-info-card"><div class="contact-info-card__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="12" width="34" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 15l15 12 15-12" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><p>E-mail</p><h2>kontakt@uhrifit.example</h2><span>DEMO ÚDAJ – ŠKOLSKÝ PROJEKT</span></article>
+        <article class="contact-info-card"><div class="contact-info-card__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M18 8l6 10-5 4c3 7 7 11 14 14l4-5 8 6-3 6c-16 2-30-12-28-28z" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><p>Telefón</p><h2>+421 900 000 000</h2><span>DEMO ÚDAJ – ŠKOLSKÝ PROJEKT</span></article>
+        <article class="contact-info-card"><div class="contact-info-card__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5c8 0 14 6 14 14 0 10-14 24-14 24S10 29 10 19c0-8 6-14 14-14z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="19" r="5" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><p>Adresa</p><h2>UhriFit Demo Studio, Žilina, Slovensko</h2><span>DEMO ÚDAJ – ŠKOLSKÝ PROJEKT</span></article>
+        <article class="contact-info-card"><div class="contact-info-card__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 14v11l8 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><p>Otváracie hodiny</p><h2>Pondelok – Piatok, 9:00 – 17:00</h2><span>DEMO ÚDAJ – ŠKOLSKÝ PROJEKT</span></article>
+      </section>
+
+      <section class="contact-workspace container" aria-label="Kontaktný formulár">
+        <div class="contact-workspace__intro">
+          <p class="contact-kicker">NAPÍŠ SPRÁVU</p>
+          <h2>Poďme sa porozprávať</h2>
+          <p>Vyplň formulár. Zadaj svoje údaje iba ako ukážku použitia tejto statickej stránky.</p>
+          <div class="contact-workspace__note"><strong>Demo režim</strong><span>Správa sa neodosiela a údaje sa neprenášajú na server.</span></div>
+        </div>
+        <form class="contact-form" id="demo-contact-form" novalidate>
+          <div class="contact-form__row"><label>Meno a priezvisko<input type="text" name="name" required placeholder="Tvoje meno" /></label><label>E-mail<input type="email" name="email" required placeholder="napriklad@email.sk" /></label></div>
+          <label>Predmet<input type="text" name="subject" required placeholder="Čo ťa zaujíma?" /></label>
+          <label>Správa<textarea name="message" rows="7" required placeholder="Napíš svoju správu..."></textarea></label>
+          <button class="btn btn-primary contact-form__submit" type="submit">Odoslať správu <span>→</span></button>
+          <p class="form-notice" id="contact-form-notice" role="status" aria-live="polite" hidden>Odosielanie správy nie je implementované. Formulár je iba vizuálna ukážka školského projektu.</p>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer" id="contact"><div class="container footer__grid"><div><a href="index.html" class="brand brand--footer">UhriFit</a><p>Fitness výživa a príslušenstvo pre aktívny životný štýl.</p></div><div><h3>Rýchle odkazy</h3><ul><li><a href="produkty.html">Produkty</a></li><li><a href="onas.html">O nás</a></li></ul></div><div><h3>Informácie</h3><ul><li><a href="doprava.html">Doprava a platba</a></li><li><a href="reklamacie.html">Reklamácie</a></li><li><a href="obchodne-podmienky.html">Obchodné podmienky</a></li></ul></div><div><h3>Kontakt</h3><ul><li>Ukážkový kontakt pre školský projekt</li><li><a href="kontakt.html">kontaktná stránka</a></li></ul></div></div><div class="container footer__bottom"><p>© <span id="year"></span> UhriFit. Ukážkový obsah školského projektu.</p></div></footer>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Prihláste sa alebo si vytvorte ukážkový účet UhriFit." />
+    <title>Zákaznícky účet | UhriFit</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="account-body">
+    <header class="account-header">
+      <div class="account-header__inner">
+        <a href="./index.html" class="brand account-brand" aria-label="UhriFit domov">Uhri<span>Fit</span></a>
+        <a href="./index.html" class="account-back-link"><span aria-hidden="true">←</span> Späť do obchodu</a>
+      </div>
+    </header>
+
+    <main class="account-page">
+      <section class="account-shell" aria-label="Zákaznícky účet UhriFit">
+        <aside class="account-visual">
+          <div class="account-visual__content">
+            <p class="account-visual__eyebrow"><span></span> Sila začína správnou voľbou</p>
+            <h1>Vytvor svoj<br /><span>progres.</span></h1>
+            <p class="account-visual__copy">Všetko pre tvoju cestu za lepším výkonom. Kvalitná výživa, poctivý tréning a odhodlanie posúvať vlastné hranice.</p>
+          </div>
+          <div class="account-art" aria-hidden="true">
+            <div class="account-art__halo"></div>
+            <div class="account-art__orbit account-art__orbit--outer"></div>
+            <div class="account-art__orbit account-art__orbit--inner"></div>
+            <div class="account-product">
+              <div class="account-product__cap"></div>
+              <div class="account-product__label">
+                <span>UHRI<span class="account-product__gold">FIT</span></span>
+                <strong>WHEY</strong>
+                <small>PROTEIN · PREMIUM BLEND</small>
+                <i></i>
+              </div>
+            </div>
+            <div class="account-art__caption"><span>01</span> KAŽDÝ DEŇ O KROK ĎALEJ</div>
+          </div>
+          <p class="account-visual__wordmark">UHRI<span>FIT</span></p>
+        </aside>
+
+        <section class="account-panel">
+          <div class="account-card">
+            <div class="account-panel__heading">
+              <p class="account-panel__eyebrow">Vitaj späť</p>
+              <h2>Zákaznícky účet</h2>
+              <p>Prihlás sa a pokračuj vo svojej ceste.</p>
+            </div>
+
+            <div class="account-tabs" role="tablist" aria-label="Režim zákazníckeho účtu">
+              <button type="button" class="account-tab is-active" id="login-tab" role="tab" aria-selected="true" aria-controls="login-panel">Prihlásenie</button>
+              <button type="button" class="account-tab" id="register-tab" role="tab" aria-selected="false" aria-controls="register-panel" tabindex="-1">Registrácia</button>
+            </div>
+
+            <form class="account-form is-active" id="login-panel" role="tabpanel" aria-labelledby="login-tab" novalidate>
+              <div class="account-field">
+                <label for="login-email">E-mail</label>
+                <input type="email" id="login-email" name="email" autocomplete="email" required placeholder="meno@email.sk" />
+                <p class="account-field-error" id="login-email-error"></p>
+              </div>
+              <div class="account-field">
+                <label for="login-password">Heslo</label>
+                <div class="account-password">
+                  <input type="password" id="login-password" name="password" autocomplete="current-password" required minlength="8" />
+                  <button type="button" class="account-password-toggle" data-target="login-password" aria-label="Zobraziť heslo" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+                  </button>
+                </div>
+                <p class="account-field-error" id="login-password-error"></p>
+              </div>
+              <button class="account-submit" type="submit">Prihlásiť sa <span aria-hidden="true">→</span></button>
+              <p class="account-status" id="login-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <form class="account-form" id="register-panel" role="tabpanel" aria-labelledby="register-tab" novalidate hidden>
+              <div class="account-field">
+                <label for="register-name">Meno</label>
+                <input type="text" id="register-name" name="name" autocomplete="name" required placeholder="Tvoje meno" />
+                <p class="account-field-error" id="register-name-error"></p>
+              </div>
+              <div class="account-field">
+                <label for="register-email">E-mail</label>
+                <input type="email" id="register-email" name="email" autocomplete="email" required placeholder="meno@email.sk" />
+                <p class="account-field-error" id="register-email-error"></p>
+              </div>
+              <div class="account-field">
+                <label for="register-password">Heslo</label>
+                <div class="account-password">
+                  <input type="password" id="register-password" name="password" autocomplete="new-password" required minlength="8" />
+                  <button type="button" class="account-password-toggle" data-target="register-password" aria-label="Zobraziť heslo" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+                  </button>
+                </div>
+                <p class="account-field-error" id="register-password-error"></p>
+              </div>
+              <div class="account-field">
+                <label for="register-password-confirm">Potvrdenie hesla</label>
+                <div class="account-password">
+                  <input type="password" id="register-password-confirm" name="passwordConfirm" autocomplete="new-password" required minlength="8" />
+                  <button type="button" class="account-password-toggle" data-target="register-password-confirm" aria-label="Zobraziť potvrdenie hesla" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+                  </button>
+                </div>
+                <p class="account-field-error" id="register-password-confirm-error"></p>
+              </div>
+              <button class="account-submit" type="submit">Vytvoriť účet <span aria-hidden="true">→</span></button>
+              <p class="account-status" id="register-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <p class="account-demo-note"><span aria-hidden="true">i</span> Školské demo bez backendu. Účet sa nevytvorí a heslá sa nikam neodosielajú ani neukladajú.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="account-footer">
+      <p>© <span id="year"></span> UhriFit <span aria-hidden="true">·</span> Ukážkový zákaznícky účet</p>
+    </footer>
+    <script src="./script.js"></script>
+  </body>
+</html>

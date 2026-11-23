@@ -652,3 +652,144 @@ if (cartPage) {
 
   renderCart();
 }
+
+const demoContactForm = document.getElementById('demo-contact-form');
+
+if (demoContactForm) {
+  demoContactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const notice = document.getElementById('contact-form-notice');
+    if (notice) {
+      notice.hidden = false;
+      notice.focus();
+    }
+  });
+}
+
+const accountPage = document.querySelector('.account-page');
+
+if (accountPage) {
+  const tabs = document.querySelectorAll('.account-tab');
+  const loginPanel = document.getElementById('login-panel');
+  const registerPanel = document.getElementById('register-panel');
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function switchAccountPanel(tab) {
+    const targetId = tab.getAttribute('aria-controls');
+    tabs.forEach((item) => {
+      const active = item === tab;
+      item.classList.toggle('is-active', active);
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+    });
+    [loginPanel, registerPanel].forEach((panel) => {
+      const active = panel.id === targetId;
+      panel.hidden = !active;
+      panel.classList.toggle('is-active', active);
+    });
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => switchAccountPanel(tab));
+  });
+
+  document.querySelectorAll('.account-password-toggle').forEach((button) => {
+    button.addEventListener('click', () => {
+      const input = document.getElementById(button.dataset.target);
+      if (!input) return;
+      const reveal = input.type === 'password';
+      input.type = reveal ? 'text' : 'password';
+      const fieldName = input.id === 'register-password-confirm' ? 'potvrdenie hesla' : 'heslo';
+      button.setAttribute('aria-label', `${reveal ? 'Skryť' : 'Zobraziť'} ${fieldName}`);
+      button.setAttribute('aria-pressed', String(reveal));
+    });
+  });
+
+  function setFieldError(inputId, errorId, message) {
+    const input = document.getElementById(inputId);
+    const error = document.getElementById(errorId);
+    const field = input ? input.closest('.account-field') : null;
+    if (!input || !error) return false;
+    error.textContent = message;
+    field.classList.toggle('is-invalid', Boolean(message));
+    input.setAttribute('aria-invalid', String(Boolean(message)));
+    if (message) input.setAttribute('aria-describedby', errorId);
+    else input.removeAttribute('aria-describedby');
+    return !message;
+  }
+
+  function validateEmail(inputId, errorId) {
+    const input = document.getElementById(inputId);
+    const value = input.value.trim();
+    if (!value) return setFieldError(inputId, errorId, 'Zadaj e-mailovú adresu.');
+    if (!emailPattern.test(value)) return setFieldError(inputId, errorId, 'Zadaj platný formát e-mailu.');
+    return setFieldError(inputId, errorId, '');
+  }
+
+  loginPanel.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const emailValid = validateEmail('login-email', 'login-email-error');
+    const password = document.getElementById('login-password');
+    let passwordValid = true;
+    if (!password.value) {
+      passwordValid = setFieldError('login-password', 'login-password-error', 'Zadaj heslo.');
+    } else if (password.value.length < 8) {
+      passwordValid = setFieldError('login-password', 'login-password-error', 'Heslo musí mať aspoň 8 znakov.');
+    } else {
+      passwordValid = setFieldError('login-password', 'login-password-error', '');
+    }
+    const status = document.getElementById('login-status');
+    status.className = 'account-status';
+    if (emailValid && passwordValid) {
+      status.textContent = 'Demo kontrola prebehla úspešne. Prihlásenie nie je naozaj overené.';
+      status.classList.add('is-success');
+    } else {
+      status.textContent = 'Skontroluj zvýraznené údaje.';
+      status.classList.add('is-error');
+    }
+  });
+
+  registerPanel.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = document.getElementById('register-name');
+    const password = document.getElementById('register-password');
+    const confirm = document.getElementById('register-password-confirm');
+
+    let nameValid = true;
+    if (!name.value.trim()) {
+      nameValid = setFieldError('register-name', 'register-name-error', 'Zadaj meno.');
+    } else {
+      nameValid = setFieldError('register-name', 'register-name-error', '');
+    }
+
+    const emailValid = validateEmail('register-email', 'register-email-error');
+
+    let passwordValid = true;
+    if (!password.value) {
+      passwordValid = setFieldError('register-password', 'register-password-error', 'Zadaj heslo.');
+    } else if (password.value.length < 8) {
+      passwordValid = setFieldError('register-password', 'register-password-error', 'Heslo musí mať aspoň 8 znakov.');
+    } else {
+      passwordValid = setFieldError('register-password', 'register-password-error', '');
+    }
+
+    let confirmValid = true;
+    if (!confirm.value) {
+      confirmValid = setFieldError('register-password-confirm', 'register-password-confirm-error', 'Potvrď heslo.');
+    } else if (confirm.value !== password.value) {
+      confirmValid = setFieldError('register-password-confirm', 'register-password-confirm-error', 'Heslá sa nezhodujú.');
+    } else {
+      confirmValid = setFieldError('register-password-confirm', 'register-password-confirm-error', '');
+    }
+
+    const status = document.getElementById('register-status');
+    status.className = 'account-status';
+    if (nameValid && emailValid && passwordValid && confirmValid) {
+      status.textContent = 'Demo registrácia prebehla úspešne. Heslo sa neuložilo ani sa nevytvoril reálny účet.';
+      status.classList.add('is-success');
+    } else {
+      status.textContent = 'Skontroluj zvýraznené údaje.';
+      status.classList.add('is-error');
+    }
+  });
+}
