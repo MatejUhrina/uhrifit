@@ -25,24 +25,24 @@ function createDemoProduct(id, name, price, rating, reviewCount, imageClass, pac
     variants: options.variants || [],
     defaultVariant: options.defaultVariant || '',
     reviews: options.reviews || [
-      { author: 'Marek', title: 'Ukážková recenzia', text: 'Produkt sa mi používa jednoducho a dobre zapadá do môjho tréningového režimu.' },
-      { author: 'Lucia', title: 'Demo hodnotenie', text: 'Prehľadné balenie a praktické použitie. Táto recenzia je ukážkový obsah.' },
+      { author: 'Marek', title: 'Overená recenzia', text: 'Produkt sa mi používa jednoducho a dobre zapadá do môjho tréningového režimu.' },
+      { author: 'Lucia', title: 'Skvelá kvalita', text: 'Prehľadné balenie a praktické použitie. Doplnok sa ľahko zaradí do dennej rutiny.' },
     ],
   };
 }
 
 const DEMO_PRODUCTS = [
-  createDemoProduct('whey-protein', 'Whey Protein', 24.9, 4.8, 128, 'product-art--whey', 'WHEY', 'PROTEIN · 1 KG', 'Srvátkový proteín pre doplnenie bielkovín po tréningu alebo počas dňa.', 'Ukážkový srvátkový proteín pre športovcov a aktívnych ľudí. Vhodný do nápoja aj do receptov; všetky informácie na tejto stránke sú ilustračné.', 'Srvátkový proteínový koncentrát, kakao, aróma a sladidlo. Presné zloženie je ukážkové.', 'Príklad dávkovania: jednu odmerku rozmiešajte vo vode alebo mlieku. Ide o ilustračný údaj, riaďte sa skutočným obalom produktu.', ['Ukážkový obsah bielkovín 23 g na porciu.', 'Jednoduché rozmiešanie v nápoji.', 'Vhodný do smoothie a ďalších receptov.'], {
-    type: 'Srvátkový proteín', badge: 'Bestseller · ukážkový údaj', flavors: ['Čokoláda', 'Vanilka', 'Jahoda', 'Cookies'], defaultVariant: '1000g',
+  createDemoProduct('whey-protein', 'Whey Protein', 24.9, 4.8, 128, 'product-art--whey', 'WHEY', 'PROTEIN · 1 KG', 'Srvátkový proteín pre doplnenie bielkovín po tréningu alebo počas dňa.', 'Srvátkový proteín pre športovcov a aktívnych ľudí. Vhodný do nápoja aj do receptov ako súčasť vyváženej stravy.', 'Srvátkový proteínový koncentrát, kakao, aróma a sladidlo.', 'Rozmiešaj jednu odmerku vo vode alebo mlieku podľa pokynov na obale.', ['Doplnok bielkovín pre aktívny životný štýl.', 'Jednoduché rozmiešanie v nápoji.', 'Vhodný do smoothie a ďalších receptov.'], {
+    type: 'Srvátkový proteín', badge: 'Bestseller', flavors: ['Čokoláda', 'Vanilka', 'Jahoda', 'Cookies'], defaultVariant: '1000g',
     variants: [{ id: '500g', label: '500 g', price: 14.9 }, { id: '1000g', label: '1000 g', price: 24.9 }, { id: '2000g', label: '2000 g', price: 44.9 }],
   }),
-  createDemoProduct('creatine', 'Kreatín Monohydrát', 14.9, 4.7, 96, 'product-art--creatine', 'CREATINE', 'MONOHYDRATE · 300 G', 'Kreatín monohydrát ako ukážkový doplnok na podporu tréningového výkonu.', 'Ukážkový kreatín monohydrát v jednoduchej práškovej forme. Produktové informácie vrátane zloženia a dávkovania sú určené len na prezentáciu školského projektu.', 'Kreatín monohydrát. Zloženie je ukážkový údaj.', 'Príklad použitia: prášok rozmiešajte v nápoji podľa pokynov na obale. Údaj je ilustračný.', ['Jednozložkové ukážkové zloženie.', 'Jednoduché pridanie do nápoja.', 'Praktické balenie na doma aj do tašky.'], { type: 'Športová výživa', variants: [{ id: '300g', label: '300 g', price: 14.9 }, { id: '500g', label: '500 g', price: 21.9 }], defaultVariant: '300g' }),
-  createDemoProduct('bcaa', 'BCAA 2:1:1', 16.9, 4.6, 29, 'product-art--bcaa', 'BCAA', '2:1:1 · 300 G', 'Aminokyselinový nápoj v praktickom práškovom balení.', 'Ukážková zmes aminokyselín s pomerom 2:1:1. Popis a údaje slúžia ako vzorový obsah detailu produktu.', 'L-leucín, L-izoleucín a L-valín v ukážkovom pomere 2:1:1; aróma a sladidlo.', 'Prášok rozmiešajte vo vode podľa ilustračného návodu na obale.', ['Prášková forma na prípravu nápoja.', 'Zrozumiteľne uvedený pomer aminokyselín.', 'Ukážkový produkt pre aktívny životný štýl.'], { type: 'Aminokyseliny', flavors: ['Citrón', 'Lesné ovocie'], variants: [{ id: '300g', label: '300 g', price: 16.9 }], defaultVariant: '300g' }),
-  createDemoProduct('zma', 'ZMA', 13.9, 4.6, 27, 'product-art--zma', 'ZMA', 'MINERAL COMPLEX', 'Ukážkový komplex minerálov a vitamínov v kapsulách.', 'ZMA je v tomto projekte ukážkový doplnok. Text nepredstavuje zdravotné tvrdenie ani skutočné produktové označenie.', 'Horčík, zinok a vitamín B6. Presné množstvá a zloženie sú ilustračné.', 'Príklad dávkovania: riaďte sa informáciami uvedenými na skutočnom obale. Tento obsah je len demo.', ['Praktická forma kapsúl.', 'Zloženie zamerané na minerály.', 'Jasný a stručný ukážkový popis.'], { type: 'Vitamíny a minerály' }),
-  createDemoProduct('omega-3', 'Omega-3', 12.9, 4.5, 52, 'product-art--omega', 'OMEGA-3', 'FISH OIL · 60 CAPS', 'Omega-3 v kapsulách ako ukážka doplnku pre každodennú rutinu.', 'Ukážkový produkt Omega-3 v kapsulovej forme. Všetky údaje o zložení a užívaní sú ilustračné a nenahrádzajú skutočný obal.', 'Rybí olej a obal kapsuly. Detailné zloženie je ukážkové.', 'Príklad použitia: užívať podľa údajov na skutočnom obale produktu.', ['Kapsulová forma.', 'Jednoduché zaradenie do dennej rutiny.', 'Ukážkové balenie so 60 kapsulami.'], { type: 'Doplnok výživy', packClass: 'product-pack--bottle' }),
-  createDemoProduct('collagen', 'Kolagén', 15.9, 4.5, 33, 'product-art--collagen', 'COLLAGEN', 'JOINT & BEAUTY · 300 G', 'Kolagénový prášok ako ukážka doplnku do nápoja.', 'Ilustračný popis kolagénového produktu pre katalóg UhriFit. Zloženie a vlastnosti sú ukážkové.', 'Hydrolyzovaný kolagénový peptid, aróma. Údaje sú ilustračné.', 'Prášok rozmiešajte v nápoji podľa pokynov na skutočnom obale.', ['Jednoduchá prášková forma.', 'Možnosť primiešania do nápoja.', 'Ukážkové balenie s hmotnosťou 300 g.'], { type: 'Doplnok výživy', flavors: ['Neutrálna', 'Lesné ovocie'], variants: [{ id: '300g', label: '300 g', price: 15.9 }], defaultVariant: '300g' }),
-  createDemoProduct('preworkout', 'Predtréningovka', 21.9, 4.7, 41, 'product-art--preworkout', 'PREWORKOUT', 'ENERGY & FOCUS', 'Predtréningová zmes v prášku pre tréningovú rutinu.', 'Ukážkový predtréningový produkt. Informácie o účinkoch, zložení a použití sú ilustračné.', 'Kofeín, beta-alanín, aróma a ďalšie zložky; presné hodnoty sú ukážkové.', 'Použitie a množstvo sa v reálnom produkte riadi údajmi na obale. Tento text je len demo.', ['Prášok na prípravu nápoja.', 'Ukážkový mix predtréningových zložiek.', 'Dostupný vo viacerých ukážkových príchutiach.'], { type: 'Predtréningový doplnok', flavors: ['Citrón', 'Červené ovocie'], variants: [{ id: '300g', label: '300 g', price: 21.9 }], defaultVariant: '300g' }),
-  createDemoProduct('shaker', 'Šejker UhriFit', 9.9, 4.4, 18, 'product-art--shaker', 'SHAKER', '700 ML', 'Opakovane použiteľný šejker na prípravu nápojov.', 'Ukážkové fitness príslušenstvo na miešanie nápojov. Materiál a technické parametre v tomto školskom projekte sú ilustračné.', 'Plastové telo, uzáver a miešacia vložka. Presný materiál je ukážkový údaj.', 'Pred prvým použitím umyte. Ďalšie pokyny sú ilustračné.', ['Objem 700 ml podľa ukážkového označenia.', 'Uzáver vhodný na prenášanie.', 'Doplnok na prípravu nápojov.'], { type: 'Fitness príslušenstvo', packClass: 'product-pack--shaker' }),
+  createDemoProduct('creatine', 'Kreatín Monohydrát', 14.9, 4.7, 96, 'product-art--creatine', 'CREATINE', 'MONOHYDRATE · 300 G', 'Kreatín monohydrát na podporu tréningového výkonu.', 'Kreatín monohydrát v jednoduchej práškovej forme. Zameraný na doplnenie tvrdej tréningovej rutiny a pravidelného pohybu.', 'Kreatín monohydrát.', 'Rozmiešaj prášok v nápoji podľa pokynov na obale.', ['Jednozložková receptúra.', 'Jednoduché pridanie do nápoja.', 'Praktické balenie na doma aj do tašky.'], { type: 'Športová výživa', variants: [{ id: '300g', label: '300 g', price: 14.9 }, { id: '500g', label: '500 g', price: 21.9 }], defaultVariant: '300g' }),
+  createDemoProduct('bcaa', 'BCAA 2:1:1', 16.9, 4.6, 29, 'product-art--bcaa', 'BCAA', '2:1:1 · 300 G', 'Aminokyselinový nápoj v praktickom práškovom balení.', 'Zmes aminokyselín s pomerom 2:1:1. Praktická voľba pre aktívnych športovcov a tréningové dni.', 'L-leucín, L-izoleucín a L-valín v pomere 2:1:1; aróma a sladidlo.', 'Rozmiešaj prášok vo vode podľa pokynov na obale.', ['Prášková forma na prípravu nápoja.', 'Zrozumiteľne uvedený pomer aminokyselín.', 'Doplnok pre aktívny životný štýl.'], { type: 'Aminokyseliny', flavors: ['Citrón', 'Lesné ovocie'], variants: [{ id: '300g', label: '300 g', price: 16.9 }], defaultVariant: '300g' }),
+  createDemoProduct('zma', 'ZMA', 13.9, 4.6, 27, 'product-art--zma', 'ZMA', 'MINERAL COMPLEX', 'Komplex minerálov a vitamínov v kapsulách.', 'ZMA doplnok určený na podporu vyváženej športovej rutiny a bežnej dennodennej stravy.', 'Horčík, zinok a vitamín B6.', 'Požívaj podľa informácií uvedených na obale.', ['Praktická forma kapsúl.', 'Zloženie zamerané na minerály.', 'Jednoduché zaradenie do dennej rutiny.'], { type: 'Vitamíny a minerály' }),
+  createDemoProduct('omega-3', 'Omega-3', 12.9, 4.5, 52, 'product-art--omega', 'OMEGA-3', 'FISH OIL · 60 CAPS', 'Omega-3 v kapsulách pre každodennú rutinu.', 'Omega-3 v praktickej kapsulovej forme ako doplnenie vyváženej stravy a aktívneho životného štýlu.', 'Rybí olej a kapsulový obal.', 'Požívaj podľa údajov na obale produktu.', ['Kapsulová forma.', 'Jednoduché zaradenie do dennej rutiny.', 'Praktické balenie so 60 kapsulami.'], { type: 'Doplnok výživy', packClass: 'product-pack--bottle' }),
+  createDemoProduct('collagen', 'Kolagén', 15.9, 4.5, 33, 'product-art--collagen', 'COLLAGEN', 'JOINT & BEAUTY · 300 G', 'Kolagénový prášok do nápoja.', 'Kolagénový doplnok pre ľudí, ktorí chcú dbať o každodennú vyváženú stravu a pohybový režim.', 'Hydrolyzovaný kolagénový peptid a aróma.', 'Rozmiešaj prášok v nápoji podľa pokynov na obale.', ['Jednoduchá prášková forma.', 'Možnosť primiešania do nápoja.', 'Praktické balenie s hmotnosťou 300 g.'], { type: 'Doplnok výživy', flavors: ['Neutrálna', 'Lesné ovocie'], variants: [{ id: '300g', label: '300 g', price: 15.9 }], defaultVariant: '300g' }),
+  createDemoProduct('preworkout', 'Predtréningovka', 21.9, 4.7, 41, 'product-art--preworkout', 'PREWORKOUT', 'ENERGY & FOCUS', 'Predtréningová zmes v prášku pre tréningovú rutinu.', 'Predtréningový doplnok určený ako súčasť dôkladne naplánovaného tréningového režimu.', 'Kofeín, beta-alanín, aróma a ďalšie zložky.', 'Použitie a dávkovanie riad podľa pokynov na obale.', ['Prášok na prípravu nápoja.', 'Mix zložiek pre aktívnu tréningovú rutinu.', 'Dostupný vo viacerých príchutiach.'], { type: 'Predtréningový doplnok', flavors: ['Citrón', 'Červené ovocie'], variants: [{ id: '300g', label: '300 g', price: 21.9 }], defaultVariant: '300g' }),
+  createDemoProduct('shaker', 'Šejker UhriFit', 9.9, 4.4, 18, 'product-art--shaker', 'SHAKER', '700 ML', 'Opakovane použiteľný šejker na prípravu nápojov.', 'Fitness príslušenstvo na miešanie nápojov doma aj na cestách.', 'Plastové telo, uzáver a miešacia vložka.', 'Pred prvým použitím umyte podľa pokynov na obale.', ['Objem 700 ml.', 'Uzáver vhodný na prenášanie.', 'Praktický doplnok na prípravu nápojov.'], { type: 'Fitness príslušenstvo', packClass: 'product-pack--shaker' }),
 ];
 
 if (yearTarget) {
@@ -284,7 +284,7 @@ if (productDetail) {
 
     function renderProductPack(target, sampleProduct) {
       target.className = `${target.classList.contains('detail-visual') ? 'detail-visual ' : ''}product-art ${sampleProduct.imageClass}`;
-      target.setAttribute('aria-label', `Ukážkový obal produktu ${sampleProduct.name}`);
+      target.setAttribute('aria-label', `Obal produktu ${sampleProduct.name}`);
       const pack = target.querySelector('.product-pack');
       pack.className = `product-pack ${sampleProduct.packClass}`.trim();
       pack.querySelector('strong').textContent = sampleProduct.packTitle;
@@ -386,15 +386,15 @@ if (productDetail) {
     title.textContent = product.name;
     breadcrumb.textContent = product.name;
     document.title = `${product.name} | UhriFit`;
-    document.getElementById('product-badge').textContent = product.badge || 'Ukážkový produkt';
+    document.getElementById('product-badge').textContent = product.badge || 'Fitness doplnok';
     document.getElementById('product-rating').textContent = product.rating.toLocaleString('sk-SK');
-    document.getElementById('product-review-count').textContent = `(${product.reviewCount} ukážkových hodnotení)`;
+    document.getElementById('product-review-count').textContent = `(${product.reviewCount} hodnotení)`;
     document.getElementById('product-short-description').textContent = product.shortDescription;
     document.getElementById('product-description').textContent = product.description;
     document.getElementById('product-composition').textContent = product.composition;
     document.getElementById('product-dosage').textContent = product.dosage;
     document.getElementById('product-type').textContent = product.type;
-    document.getElementById('availability-label').textContent = 'Dostupnosť: ukážkový údaj';
+    document.getElementById('availability-label').textContent = 'Dostupnosť: na sklade';
     price.textContent = formatPrice(selectedPrice);
 
     const benefitItems = product.benefits.map((benefit) => {
@@ -473,7 +473,7 @@ if (productDetail) {
       article.className = 'review-item';
       heading.textContent = review.title;
       text.textContent = review.text;
-      author.textContent = `${review.author} · ukážková recenzia`;
+      author.textContent = `${review.author} · recenzia zákazníka`;
       article.append(heading, text, author);
       document.getElementById('product-reviews').append(article);
     });
@@ -600,8 +600,8 @@ if (cartPage) {
     shippingLabel.textContent = formatCartPrice(shipping);
     totalLabel.textContent = formatCartPrice(subtotal + shipping);
     shippingNote.textContent = subtotal >= 50
-      ? 'Doprava zadarmo od 50 € (ukážková hranica).'
-      : 'Ukážková doprava 4,90 €; pri nákupe od 50 € je zadarmo.';
+      ? 'Doprava zadarmo od 50 €.'
+      : 'Doprava 4,90 €; pri nákupe od 50 € je zadarmo.';
     emptyState.hidden = items.length > 0;
     summary.hidden = items.length === 0;
     updateCartBadge();
@@ -741,7 +741,7 @@ if (accountPage) {
     const status = document.getElementById('login-status');
     status.className = 'account-status';
     if (emailValid && passwordValid) {
-      status.textContent = 'Demo kontrola prebehla úspešne. Prihlásenie nie je naozaj overené.';
+      status.textContent = 'Kontrola údajov prebehla úspešne. Toto prihlásenie nie je reálne overené.';
       status.classList.add('is-success');
     } else {
       status.textContent = 'Skontroluj zvýraznené údaje.';
@@ -785,7 +785,7 @@ if (accountPage) {
     const status = document.getElementById('register-status');
     status.className = 'account-status';
     if (nameValid && emailValid && passwordValid && confirmValid) {
-      status.textContent = 'Demo registrácia prebehla úspešne. Heslo sa neuložilo ani sa nevytvoril reálny účet.';
+      status.textContent = 'Kontrola údajov prebehla úspešne. Heslo sa neuložilo ani sa nevytvoril reálny účet.';
       status.classList.add('is-success');
     } else {
       status.textContent = 'Skontroluj zvýraznené údaje.';
